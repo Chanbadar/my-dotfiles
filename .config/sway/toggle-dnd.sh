@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 
-mute_notifications() {
-    pactl list short sink-inputs | grep -i "ZapZap" | awk '{print $1}' | xargs -r -I{} pactl set-sink-input-mute {} 1
-}
-
-unmute_notifications() {
-    pactl list short sink-inputs | grep -i "ZapZap" | awk '{print $1}' | xargs -r -I{} pactl set-sink-input-mute {} 0
+set_zapzap_mute() {
+    local mute_state="$1"
+    pactl list sink-inputs | awk -v state="$mute_state" '
+        /^Sink Input #/ { id = substr($3, 2) }
+        /application.name = "ZapZap"/ {
+            system("pactl set-sink-input-mute " id " " state)
+        }
+    '
 }
 
 if makoctl mode | grep -q "dnd"; then
     makoctl mode -r dnd
-    unmute_notifications
+    set_zapzap_mute 0
     notify-send -t 2000 -c dnd_status "Notification Mode" "Do Not Disturb OFF (Notifications & Notification Sounds Enabled)"
 else
     notify-send -t 2000 -c dnd_status "Notification Mode" "Do Not Disturb ON (Notifications & Notification Sounds Muted)"
     sleep 0.2
     makoctl mode -a dnd
-    mute_notifications
+    set_zapzap_mute 1
 fi

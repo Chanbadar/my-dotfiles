@@ -169,6 +169,7 @@ xdg-mime default org.pwmt.zathura.desktop application/pdf
 
 # Set Configuration Permissions
 chmod +x ~/.config/sway/config 2>/dev/null || true
+chmod +x ~/.config/sway/toggle-dnd.sh 2>/dev/null || true
 
 # 7. TLP Power Management Configuration
 echo "Configuring TLP power management..."
