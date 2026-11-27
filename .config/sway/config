@@ -208,8 +208,9 @@ bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+Greater move container to output right
 bindsym $mod+Shift+Less move container to output left
 
-# Ekrani 60 Hz Yapma
-output eDP-1 mode 1920x1080@60.015Hz
+# Ekrani 60 Hz Yapma ve Coklu Monitor Duzeni
+output eDP-1 mode 1920x1080@60.015Hz pos 0 0
+output DP-1 mode 1440x900@59.887Hz pos 1920 0
 
 # ------------------------------------------------------------------------------
 # 6. MEDYA, SES VE PARLAKLIK KONTROLLERİ
@@ -236,7 +237,10 @@ bindsym XF86AudioStop exec playerctl stop
 # ------------------------------------------------------------------------------
 
 # Ekran Kilitleme (Meta+L)
-bindsym $mod+l exec swaylock
+bindsym $mod+l exec swaylock -f -c 000000
+
+# Ekran Kilitleme (Meta+Alt+L)
+bindsym $mod+Mod1+l exec swaylock -f -c 000000
 
 # Klavye Düzeni Değiştirme (Meta+Space ile TR/US Geçişi)
 input "type:keyboard" {
@@ -245,9 +249,6 @@ input "type:keyboard" {
     repeat_delay 200
     repeat_rate 45
 }
-
-# Ekran Kilitleme (Meta+Alt+L) -> Vim 'l' tuşu çakışması önlendi
-bindsym $mod+Mod1+l exec swaylock -c 000000
 
 # Sway Yapılandırmasını Yeniden Yükle
 bindsym $mod+Shift+c reload
