@@ -27,6 +27,7 @@ exec mako
 
 # Ağ ve Bluetooth Sistem Tepsi İkonları (NetworkManager & Blueman)
 exec nm-applet --indicator
+exec sh -c 'nmcli radio wifi on && nmcli device wifi rescan 2>/dev/null || true'
 exec blueman-applet
 
 # Pano Geçmişi Servisi (Cliphist - Metin ve Görsel Takibi)
