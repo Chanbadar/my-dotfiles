@@ -34,7 +34,7 @@ exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 
 # Tiling Sistemi
-exec_always killall autotiling; autotiling
+exec_always sh -c 'pkill -x autotiling; sleep 0.1; autotiling'
 
 # EKRAN KİLİT VE PANEL GÜÇ TASARRUFU (SWAYIDLE)
 exec swayidle -w \
@@ -142,13 +142,6 @@ bindsym $mod+Shift+f floating toggle
 
 # Tam Ekran Yapma (KWin Maximize - Meta+PgUp)
 bindsym $mod+Prior fullscreen toggle
-
-# Layout Düzenleri (Split / Stacking / Tabbed)
-bindsym $mod+b splith
-bindsym $mod+v splitv
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+t layout toggle split  # -> Meta+E çakışması için Meta+T yapıldı
 
 # Resizing (Pencere Boyutlandırma Modu: Meta+Ctrl+H/L)
 mode "resize" {
