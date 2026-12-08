@@ -175,6 +175,7 @@ chmod +x ~/.config/sway/toggle-dnd.sh 2>/dev/null || true
 echo "Configuring TLP power management..."
 
 sudo systemctl enable tlp.service
+sudo systemctl disable NetworkManager-wait-online.service 2>/dev/null || true
 
 git clone https://github.com/Chanbadar/TLP-Supergfxctl-Settings-For-Battery.git /tmp/tlp-settings
 if [ -f /tmp/tlp-settings/tlp.conf ]; then

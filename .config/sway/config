@@ -46,8 +46,8 @@ exec swayidle -w \
 # XDG Desktop Portal Başlatıcı
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
-exec /usr/lib/xdg-desktop-portal-wlr &
-exec /usr/lib/xdg-desktop-portal -r &
+#exec /usr/lib/xdg-desktop-portal-wlr &
+#exec /usr/lib/xdg-desktop-portal -r &
 
 # Acilista siyah tema ile acilmasi icin
 exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
