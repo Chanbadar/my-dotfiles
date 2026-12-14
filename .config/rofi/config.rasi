@@ -2,7 +2,7 @@ configuration {
     modi: "drun,run,window";
     icon-theme: "breeze-dark";
     show-icons: false;
-    terminal: "alacritty";
+    terminal: "foot";
     drun-display-format: "{icon} {name}";
     location: 0;
     disable-history: false;

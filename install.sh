@@ -36,7 +36,7 @@ PACMAN_PKGS=(
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk
     polkit-kde-agent xdg-user-dirs tlp
     ttf-font-awesome noto-fonts noto-fonts-emoji
-    breeze-gtk qt5ct qt6ct fd linux-headers xorg-xwayland
+    breeze-gtk qt5ct qt6ct fd linux-headers xorg-xwayland yazi
 )
 
 sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
@@ -116,6 +116,7 @@ echo "Deploying configuration files to ~/.config/..."
 
 mkdir -p ~/.config
 cp -rf "$SCRIPT_DIR/.config/"* ~/.config/
+[ -f "$SCRIPT_DIR/.bashrc" ] && cp -f "$SCRIPT_DIR/.bashrc" ~/.bashrc
 
 # Initialize XDG User Directories
 mkdir -p ~/Desktop ~/Downloads ~/Templates ~/Public ~/Documents ~/Music ~/Pictures ~/Videos ~/Pictures/Wallpapers/lock-screen
